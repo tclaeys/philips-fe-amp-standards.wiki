@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿# ﻿AMP Standards & Coding Guidelines
+# ﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿AMP Standards & Coding Guidelines
 
 This document is aimed at anyone involved in the process of building AMP pages and components for Philips AEM-powered websites. This guide is an AMP-specific supplement to the [general UI framework guidelines](https://github.com/tclaeys/philips-fe-ui-framework/wiki). Due to AMP web pages having significantly different output compared to normal web pages, specific guidelines and coding standards apply that are discussed here.
 
@@ -123,21 +123,143 @@ Similar to the non-AMP atomics, the AMP atomics offer a set of brand-compliant b
 - 3 sizes
 - Support for icons within buttons
 
-###Images
+### Images
 The AMP standard itself mandates the use of [amp-img](https://www.ampproject.org/docs/reference/components/amp-img) (instead of img) for every image used on an AMP page. Our Philips atomics therefore offers no additional image facilities, instead the AMP atomics demo page simply shows how to use the standard amp-img component.
 
-###Video
+### Video
 
 Videos are only supported via standardized amp-components such as amp-youtube. Again, the Philips atomics demo page merely shows how to use the amp component.
 
 ## Custom components
 
+This section explains standards and guidelines related to custom coding AMP pages and components. These standards are a supplement to the AMP standards enforced by AMP itself.
+
+### Approach
+
+The general approach when custom coding AMP pags and components is to maximize the reuse of the AMP atomics. Key reason for this is not only consistency, it is above all needed to stay within the tight limitations of the AMP standard, for example the 50KB total CSS size limit. Therefore, study the AMP atomics in detail, and be fully aware of the reusable functionality it delivers.
+
+The mindset of maximum reuse and avoiding complexity should not be restricted to the technical implementation alone. For example, when asked to develop complicated components that put us at risk of breaching hard limits, push back and suggest a simplified design. 
+
 ### HTML
+
+AMP has few guidelines regarding the use of markup (HTML), other than the standard page boilerplate and the mandatory use of amp-img instead of img. Markup on AMP pages typically consists of these types:
+
+- boilerplate markup (head, body, standard dependencies)
+- amp-component markup (most functionality in AMP is achieved using a component from their [catalog](https://www.ampproject.org/docs/reference/components), each having specific markup requirements)
+- free-format markup (any markup you produce outside of amp-components, for example for layout containers)
+
+Free-format markup (which can occur both within amp-components and outside of it) are subject to the normal HTML5 coding guidelines that apply to our non-AMP pages. A summary of the most important guidelines:
+
+- Produce semantic markup, meaning, pick the correct HTML element for each goal. 
+- Produce SEO-friendly markup (include alt tags on images, respect the heading levels, etc)
+- Avoid bloated markup that has lots of nesting
+- Produce syntactically correct markup 
+
 ### CSS
+
+Within AMP, CSS is handled differently compared to normal web pages. There is a tight limit of a maximum of 50KB in CSS size. All of this CSS is printed inline in the head section of the page. Our strategy for custom CSS is therefore significantly different from our non-AMP pages:
+
+- We do not use LESS, we hand-write CSS directly to keep a tight control on output size
+- We emphasize reuse of atomics to stay within the CSS limit of AMP
+- We target different browsers. Given AMP's mobile focus, we do not need to support older browsers (such as IE), and can therefore use more modern, progressive techniques
+- We use a different class naming scheme ([BEM](http://getbem.com/introduction/)) to optimize for a smaller CSS output sized
+
+The use of BEM is the biggest change in CSS coding standards. If you are unfamiliar with BEM, please study the [introduction guide](http://getbem.com/introduction/). Below is an example of usage where a non-BEM and a BEM approach are compared.
+
+**_Non-BEM markup_**
+
+```
+<nav class="p-menu">\
+   <ul class="p-menu-content>
+      <li class="p-menu-item">Menu item 1</li>
+      <li class="p-menu-item">Menu item 2</li>
+      <li class="p-menu-item p-active">Menu item 3</li>
+   </ul>
+</nav>
+```
+To style the above markup, we'd normally use nested LESS:
+
+```
+.p-menu {
+/* menu styles */
+   .p-menu-content {
+      /* menu content styles */
+       .p-menu-item {
+          /* menu item styles */
+          .p-active {
+             /* active menu item styles */
+          }
+       }
+    }
+}
+```
+
+...Which will compile into this CSS:
+
+```
+.p-menu { ... }
+.p-menu .p-menu-content { ... }
+.p-menu .p-menu-content .p-menu-item { ... }
+.p-menu .p-menu-content .p-menu-item .p-active { ... }
+```
+
+Note how the length of the selector increases for each nesting level. Given the tight CSS limit of AMP, the above approach will not work for CSS. Another problem  with the approach shown above is CSS specificity. For example, to override the .p-menu-item styles, we would need at least 3, more likely 4 levels of nesting. 
+
+Let's implement the same example using BEM:
+
+**BEM markup**
+
+```
+<nav class="menu">\
+   <ul class="menu__content>
+      <li class="menu__item">Menu item 1</li>
+      <li class="menu__item">Menu item 2</li>
+      <li class="menu__item menu__item--active">Menu item 3</li>
+   </ul>
+</nav>
+```
+In AMP, we will not use LESS. Instead, we benefit from the BEM selector syntax to hand-write this CSS:
+
+```
+.menu { ... }
+.menu__content { ... }
+.menu__item { ... }
+.menu__item--active { ... }
+```
+Note how this CSS is dramatically shorter. No matter the nesting of the markup, each selector has a length of 1.  Furthermore, we removed the p- prefix normally used in our CSS to make for even shorter CSS output. Besides a smaller output, the above styling approach also makes it easier to override styles. 
+
 ### JS
 
+No specific JS coding guidelines apply to AMP, since custom JS is not allowed.
+
+### XHR
+
+AMP does not allow for custom JS, yet several amp-components internally make use of XHR requests. As AMP pages are typically experienced from the Google domain, not our first domain, make sure to correctly set cache and CORS headers at the endpoints. 
+
+### Browser support
+
+Although AMP can technically be used to serve desktop or tablet users, we primarily focus on serving smaller devices: smartphones. As such, our browser support standards differ from our normal list. General approach for AMP is to test the last 2 versions of each major mobile browser:
+
+- Mobile Safari (mandatory)
+- Google Chrome on Android (mandatory)
+- Firefox on Android (recommended)
+
 ## Validation
-## Analytics
+
+AMP pages need to be valid, meaning, they need to comply with the AMP standards as dictated by the AMP framework. Validation is all-or-nothing: a single error will render the entire page as invalid, and exclude it from indexing. Given the importance of AMP page validation, we employ the following tactics:
+
+- Server-side, as part of the build process, a subset of AMP pages is automatically tested for validation.
+- Client-side, developers should always develop by adding the parameter #development=1 to their URL, whilst opening the devtools console to check for validation errors.
+## Summary
+
+Key takeaway points regarding developing AMP pages and components:
+
+- Know the AMP framework, its features and limitations 
+- Know the AMP atomics by heart and reuse them as much as possible
+- Think mobile-first. Consider the simplest and lightest solution, fight bloat and complexity
+- Write CSS to strongly optimize for the smallest output possible
+
+
 
 
 
