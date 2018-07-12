@@ -1,4 +1,4 @@
-# ﻿﻿﻿﻿﻿﻿AMP Standards & Coding Guidelines
+﻿﻿﻿﻿﻿﻿﻿﻿﻿# ﻿AMP Standards & Coding Guidelines
 
 This document is aimed at anyone involved in the process of building AMP pages and components for Philips AEM-powered websites. This guide is an AMP-specific supplement to the [general UI framework guidelines](https://github.com/tclaeys/philips-fe-ui-framework/wiki). Due to AMP web pages having significantly different output compared to normal web pages, specific guidelines and coding standards apply that are discussed here.
 
@@ -101,22 +101,34 @@ When you add the above class to an element, it will add a top padding of 34px.
 
 ### Tables
 
-description
+A simple atomic for show tabular data side by side, available in normal and inverted mode.
 
 ### Icons
 
-description
+Icons are provided using the Philips icon font, similar to the general UI framework. However, the approach is opposite. Where the non-AMP framework atomics ship with every possible icon that can be used, AMP icons take a bottom-up approach: only define in CSS the actual icons needed. This is needed to stay within the AMP CSS budget, which is only 50KB.
+
+The AMP atomics offer a few options for manipulating icons:
+
+- Primary and secondary colors
+- Inverted mode, both primary and secondary colors
+- 3 sizes
+- Alignment of icon with surrounding text
 
 ### Buttons
 
-description
+Similar to the non-AMP atomics, the AMP atomics offer a set of brand-compliant buttons options:
 
-### Images
-description
+- Types: primary, secondary, conversion
+- Styles: filled, outline, both fully opaque and partial opaque
+- 3 sizes
+- Support for icons within buttons
 
-### Video
+###Images
+The AMP standard itself mandates the use of [amp-img](https://www.ampproject.org/docs/reference/components/amp-img) (instead of img) for every image used on an AMP page. Our Philips atomics therefore offers no additional image facilities, instead the AMP atomics demo page simply shows how to use the standard amp-img component.
 
-description
+###Video
+
+Videos are only supported via standardized amp-components such as amp-youtube. Again, the Philips atomics demo page merely shows how to use the amp component.
 
 ## Custom components
 
@@ -126,6 +138,9 @@ description
 
 ## Validation
 ## Analytics
+
+
+
 
 
 
