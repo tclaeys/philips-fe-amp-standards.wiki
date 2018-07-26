@@ -161,7 +161,7 @@ Within AMP, CSS is handled differently compared to normal web pages. There is a 
 
 - We do not use LESS, we hand-write CSS directly to keep a tight control on output size
 - We emphasize reuse of atomics to stay within the CSS limit of AMP
-- We target different browsers. Given AMP's mobile focus, we do not need to support older browsers (such as IE), and can therefore use more modern, progressive techniques
+- We target [different browsers](https://github.com/tclaeys/philips-fe-standards/wiki/Device-and-browser-support). Given AMP's mobile focus, we do not need to support older browsers (such as IE), and can therefore use more modern, progressive techniques
 - We use a different class naming scheme ([BEM](http://getbem.com/introduction/)) to optimize for a smaller CSS output sized
 
 The use of BEM is the biggest change in CSS coding standards. If you are unfamiliar with BEM, please study the [introduction guide](http://getbem.com/introduction/). Below is an example of usage where a non-BEM and a BEM approach are compared.
@@ -240,7 +240,7 @@ AMP does not allow for custom JS, yet several amp-components internally make use
 
 Although AMP can technically be used to serve desktop or tablet users, we primarily focus on serving smaller devices: smartphones. As such, our browser support standards differ from our normal list. General approach for AMP is to test the last 2 versions of each major mobile browser:
 
-- Mobile Safari (mandatory)
+- Mobile Safari, last 2 iOS versions (mandatory)
 - Google Chrome on Android (mandatory)
 - Firefox on Android (recommended)
 
