@@ -17,7 +17,7 @@ To learn more about AMP, please visit the [AMP project's homepage](https://www.a
 
 When coding AMP pages and components, it is of vital importance to understand both the AMP standard itself, and the reusables offered by the Philips-specific atomics.
 
-Similar to our [normal atomics page](https://www.componentlibrary.philips.com/themes/corporate-blue.html), we maintain a separate [AMP atomics page](https://tst.philips.com/content/component-librarypreviewfoundation/en_GB/themes/atomicpage/atomic-blue.amp.html?cq_ck=1519635854795). The AMP atomics borrow ideas from the normal atomics in order to be brand compliant, yet the implementation is completely separate. Due to the performance constraints of AMP, the AMP atomics are more basic, optimized for mobile and speed. Most of the AMP atomics should be self explanatory, yet the following section briefly describes the main elements. 
+Similar to our [normal atomics page](https://www.componentlibrary.philips.com/themes/corporate-blue.html), we maintain a separate [AMP atomics page](https://www.philips.com/content/component-librarypreviewfoundation/en_GB/themes/atomicpage/atomic-blue.amp.html). The AMP atomics borrow ideas from the normal atomics in order to be brand compliant, yet the implementation is completely separate. Due to the performance constraints of AMP, the AMP atomics are more basic, optimized for mobile and speed. Most of the AMP atomics should be self explanatory, yet the following section briefly describes the main elements. 
 
 
 ### Typography
